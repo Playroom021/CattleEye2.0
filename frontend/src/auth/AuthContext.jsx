@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { AuthClient } from '../api/AuthClient';
-import { AUTH_URL } from '../api/config';
+import { AuthClient } from '../api/AuthClient.js';
+import { AUTH_URL } from '../api/config.js';
 
 const Ctx = createContext(null);
 
