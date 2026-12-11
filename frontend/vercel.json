@@ -1,5 +1,10 @@
+
 {
   "rewrites": [
+    {
+      "source": "/api/auth/:path*",
+      "destination": "https://secure-auth-service-fcy9.onrender.com/api/auth/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/"
