@@ -1,4 +1,5 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import AuthButtons from "./AuthButtons";
 
 export default function NavBar() {
 
@@ -114,6 +115,8 @@ export default function NavBar() {
             >
               About
             </button>*/}
+
+            <AuthButtons />
 
             <button
               onClick={() => navigate('/TeamPage')}

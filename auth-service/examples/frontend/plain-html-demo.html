@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Auth demo</title>
+<h2>Secure auth demo</h2>
+<input id="email" placeholder="email" /> <input id="pw" type="password" placeholder="password" />
+<input id="code" placeholder="2FA code (if enabled)" />
+<button id="login">Login</button> <button id="me">Call protected API</button> <button id="logout">Logout</button>
+<pre id="out"></pre>
+<script type="module">
+  import { AuthClient } from './auth-client.js';
+  const auth = new AuthClient({
+    baseUrl: 'http://localhost:5000/api/auth',
+    onAuthChange: (u) => (out.textContent = u ? 'Logged in as ' + u.email : 'Logged out'),
+  });
+  await auth.init(); // restore session after page reload
+  const $ = (id) => document.getElementById(id);
+  const show = (v) => (out.textContent = typeof v === 'string' ? v : JSON.stringify(v, null, 2));
+  $('login').onclick = () => auth.login($('email').value, $('pw').value, $('code').value || undefined)
+    .then((d) => d.twoFactorRequired && show('Enter your 2FA code and click Login again')).catch((e) => show(e.message));
+  $('me').onclick = async () => show(await (await auth.authFetch('http://localhost:5000/api/example/protected')).json());
+  $('logout').onclick = () => auth.logout();
+</script>

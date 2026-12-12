@@ -128,6 +128,20 @@ export default function Home() {
                 err.response?.data || err.message
             );
 
+            // Not logged in (or session ended): send the user to the login page
+            if (err.response?.status === 401) {
+
+                showToast(
+                    "Please log in to analyse cattle images",
+                    "error"
+                );
+
+                setTimeout(() => window.location.assign("/login"), 1200);
+
+                return;
+            }
+
+
             showToast(
                 "Prediction failed. Please try again.",
                 "error"

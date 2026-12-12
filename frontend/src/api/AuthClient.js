@@ -31,6 +31,12 @@ export class AuthClient {
     return data;
   }
 
+  // Lets React (AuthContext) subscribe to login/logout changes.
+  setOnAuthChange(fn) { this._onAuthChange = fn || (() => {}); }
+
+  // Forget the session locally (used when a refresh fails).
+  clear() { this._setSession(null); }
+
   _setSession(data) {
     this.accessToken = data?.accessToken || null;
     this.user = data?.user || null;
